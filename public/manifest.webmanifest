@@ -1,0 +1,18 @@
+{
+  "name": "GachaGo — Wishlist Supply Station",
+  "short_name": "GachaGo",
+  "description": "Simpan tempat impian ke dalam kapsul gachapon, filter kota atau jarak terdekat, putar dial, dan cari langsung di Google Maps.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F6F5",
+  "theme_color": "#53D2F5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

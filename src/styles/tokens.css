@@ -1,0 +1,70 @@
+/* =========================================================
+   DESIGN TOKENS — GachaGo Supply Station (by mooonveil_)
+   Unslop principles: intentional palette, strict spacing scale,
+   crisp type hierarchy, and consistent motion tokens.
+   ========================================================= */
+
+:root {
+  /* Palette */
+  --paper-bg: #f4f6f5;
+  --paper-card: #ffffff;
+  --cream: #f5f2e4;
+  --cream-shade: #ddd8c4;
+  --grid-line: rgba(25, 38, 46, 0.085);
+
+  --ink: #14171a;
+  --ink-secondary: #4a545b;
+  --ink-muted: #727f88;
+
+  --cyan: #53d2f5;
+  --cobalt: #1d6ee3;
+  --coral: #f26b4a;
+  --gold: #f6cf3b;
+
+  /* Typography Families */
+  --font-display: 'Unbounded', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Type Scale */
+  --text-2xs: 0.5625rem;  /* 9px  — micro stamp / barcode labels */
+  --text-xs: 0.6875rem;   /* 11px — mono badges & eyebrows */
+  --text-sm: 0.8125rem;   /* 13px — secondary copy & chips */
+  --text-base: 0.9375rem; /* 15px — form inputs & body */
+  --text-lg: 1.125rem;    /* 18px — modal headings */
+  --text-xl: 1.3125rem;   /* 21px — claim ticket title */
+  --text-masthead: clamp(1.38rem, 6.2vw, 2.15rem);
+  --text-poster: clamp(3.4rem, 16vw, 6.2rem);
+
+  /* Spacing System (4px base grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii & Borders */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-pill: 999px;
+
+  --border-thin: 1.5px solid var(--ink);
+  --border-base: 2px solid var(--ink);
+  --border-thick: 2.5px solid var(--ink);
+
+  /* Editorial Hard Shadows */
+  --shadow-xs: 2px 2px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-md: 6px 6px 0 var(--ink);
+  --shadow-drop: 0 18px 24px rgba(18, 42, 62, 0.16);
+
+  /* Motion & Micro-Interaction Tokens */
+  --dur-fast: 110ms;
+  --dur-base: 220ms;
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}

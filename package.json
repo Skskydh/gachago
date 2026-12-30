@@ -1,0 +1,52 @@
+{
+  "name": "gachago",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GachaGo — Wishlist Supply Station. Interactive Japanese poster-style gachapon web app with 60 FPS Matter.js physics, smart location auto-detection, and Google Maps search.",
+  "type": "module",
+  "author": "Salma Nur Oktavia (@mooonveil_)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Skskydh/gachago.git"
+  },
+  "homepage": "https://github.com/Skskydh/gachago#readme",
+  "bugs": {
+    "url": "https://github.com/Skskydh/gachago/issues"
+  },
+  "keywords": [
+    "gachapon",
+    "wishlist",
+    "react",
+    "typescript",
+    "vite",
+    "matter-js",
+    "framer-motion",
+    "pwa",
+    "google-maps",
+    "bandung",
+    "lembang",
+    "indonesia"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^11.15.0",
+    "html-to-image": "^1.11.11",
+    "lucide-react": "^0.468.0",
+    "matter-js": "^0.20.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.19.8",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.5"
+  }
+}
