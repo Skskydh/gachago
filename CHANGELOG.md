@@ -5,6 +5,12 @@ Semua perubahan penting pada proyek **GachaGo** dicatat di file ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/)
 dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Diagram Mermaid di `docs/PRD.md`: **User Flow (`flowchart TD`)**, **Sequence Diagram** (Tambah Wish & Auto-Detect, Spin & Google Maps), dan **State Diagram** siklus mesin (`stateDiagram-v2`).
+- Ringkasan visual **User Flow (`flowchart LR`)** di `README.md` dengan tautan langsung ke diagram lengkap.
+
 ## [1.0.0] — 2026-12-30
 
 Rilis publik pertama **GachaGo — Wishlist Supply Station**.

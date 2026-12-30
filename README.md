@@ -31,6 +31,20 @@ Sering bingung mau pergi ke mana walaupun catatan *wishlist* sudah penuh? **Gach
 3. **Putar Dial (`SPIN!`)** — filter sesuai kota, radius jarak, kategori, atau budget, lalu putar mesin untuk mengacak kapsul.
 4. **Klaim & Berangkat** — dapatkan **Claim Ticket** siap simpan sebagai PNG atau langsung klik **`CARI DI <KOTA>` / `BUKA MAPS`** untuk membuka Google Maps.
 
+### User Flow
+
+```mermaid
+flowchart LR
+    A["Set Lokasi / Filter"] --> B["ADD WISH"]
+    B --> C["Auto-Detect & Paper Wrap"]
+    C --> D["Kapsul Masuk Mesin"]
+    D --> E["SPIN! (Coin -> Spin -> Drop)"]
+    E --> F["Claim Ticket"]
+    F --> G["Google Maps / Save PNG / Visited"]
+```
+
+> Diagram **User Flow lengkap**, **Sequence Diagram** (*Add Wish + Auto-Detect* dan *Spin -> Google Maps*), serta **State Diagram** siklus mesin tersedia di [docs/PRD.md](docs/PRD.md#5-diagram-user-flow--sequence).
+
 ---
 
 ## Fitur Utama

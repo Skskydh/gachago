@@ -94,7 +94,120 @@ Urutan mikro-interaksi saat user menekan `SPIN!`:
 
 ---
 
-## 5. Logika Pencarian Google Maps
+## 5. Diagram User Flow & Sequence
+
+Seluruh diagram di bawah memakai sintaks **Mermaid** sehingga otomatis ter-render di GitHub maupun viewer Markdown modern.
+
+### 5.1 User Flow (Alur Utama)
+
+```mermaid
+flowchart TD
+    Start(["Buka GachaGo"]) --> Home["Layar Utama (Poster Supply Station)"]
+    Home --> LocChoice{"Lokasi sudah diset?"}
+    LocChoice -- "Belum" --> SetLoc["Atur Lokasi: GPS / 26 Preset / Cari Area"]
+    SetLoc --> Home
+    LocChoice -- "Sudah" --> Action{"Pilih Aksi"}
+
+    Action -- "ADD WISH" --> Form["Isi Nama Tempat"]
+    Form --> Detect{"Alamat manual kosong?"}
+    Detect -- "Ya" --> Auto["Auto-Detect: Spot Kurasi / Nominatim"]
+    Detect -- "Tidak" --> SaveWish["Simpan Wish Baru"]
+    Auto --> SaveWish
+    SaveWish --> Wrap["Animasi Paper Wrap 3D"]
+    Wrap --> DropIn["Kapsul Jatuh ke Mesin"]
+    DropIn --> Home
+
+    Action -- "Filter" --> FilterSheet["Filter Kota, Jarak, Kategori, Budget"]
+    FilterSheet --> Home
+
+    Action -- "List" --> Collection["Koleksi: Dalam Mesin / Riwayat"]
+    Collection --> Home
+
+    Action -- "SPIN!" --> Eligible{"Ada kapsul cocok filter?"}
+    Eligible -- "Tidak" --> FilterSheet
+    Eligible -- "Ya" --> SpinSeq["Fase Coin -> Spinning -> Dropped"]
+    SpinSeq --> Ticket["Claim Ticket Reveal"]
+
+    Ticket --> TicketAct{"Aksi Tiket"}
+    TicketAct -- "CARI DI KOTA / BUKA MAPS" --> GMaps["Buka Google Maps Search"]
+    TicketAct -- "VISITED" --> History["Pindah ke Tab Riwayat + Rating"]
+    TicketAct -- "SAVE PNG" --> ExportPng["Unduh Kartu Tiket (.png 2x)"]
+    TicketAct -- "SPIN AGAIN" --> SpinSeq
+    TicketAct -- "Tutup" --> Home
+    History --> Home
+```
+
+### 5.2 Sequence Diagram — Tambah Wish & Auto-Detect Lokasi
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Modal as AddWishModal
+    participant Geo as geo.ts
+    participant OSM as Nominatim API
+    participant Wrap as PaperWrapOverlay
+    participant App as App + localStorage
+    participant Engine as CyanGachaMachine
+
+    User->>Modal: Ketik nama tempat (mis. "Farmhouse")
+    Modal->>Geo: Debounce 380ms -> findNearestPlaceMatches()
+    Geo-->>Geo: Cek 36 spot kurasi lokal + hitung jarak Haversine
+    alt Tidak cukup hasil lokal & online
+        Geo->>OSM: GET /search?q=<nama>+<kota>
+        OSM-->>Geo: Kandidat tempat & koordinat
+    end
+    Geo-->>Modal: Daftar saran terdekat (beserta kota aktual)
+    User->>Modal: Klik "PAKAI" atau langsung submit
+    Modal->>App: onSubmit(draft)
+    App->>App: Simpan serial baru & trigger PaperWrapOverlay
+    App->>Wrap: Mulai animasi (note -> fold -> dock -> snap -> fly)
+    Wrap-->>App: onComplete()
+    App->>App: Tambah ke wishes[] & persist ke localStorage
+    App->>Engine: Render kapsul baru & jatuhkan ke Matter.js
+```
+
+### 5.3 Sequence Diagram — Undian Gachapon & Google Maps
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Machine as CyanGachaMachine
+    participant App as App.tsx
+    participant Ticket as TicketRevealModal
+    participant Geo as geo.ts
+    participant Maps as Google Maps
+
+    User->>Machine: Klik dial atau tombol SPIN!
+    Machine->>App: onTriggerSpin()
+    App->>App: Pilih 1 pemenang dari eligibleWishes[]
+    App->>Machine: phase = "coin" (0-380ms)
+    App->>Machine: phase = "spinning" (380-1580ms, aduk kapsul)
+    App->>Machine: phase = "dropped" (1580-2280ms, buka flap biru)
+    App->>Ticket: Tampilkan Claim Ticket + catat riwayat
+    User->>Ticket: Klik "CARI DI <KOTA>" / "BUKA MAPS"
+    Ticket->>Geo: getActiveSearchArea() & buildDirectionsUrl()
+    Geo-->>Ticket: https://www.google.com/maps/search/?api=1&query=...
+    Ticket->>Maps: window.open(url, "_blank") + opener = null
+    Ticket->>App: Deferred onGas(wish) ke riwayat
+```
+
+### 5.4 State Diagram — Siklus Mesin Gachapon
+
+```mermaid
+stateDiagram-v2
+    [*] --> idle
+    idle --> coin: Klik dial / SPIN! (eligible > 0)
+    coin --> spinning: 380ms (masukkan koin emas)
+    spinning --> dropped: 1200ms (kapsul pemenang keluar)
+    dropped --> reveal: 700ms (tampilkan Claim Ticket)
+    reveal --> coin: Klik SPIN AGAIN
+    reveal --> idle: Tutup tiket / tandai VISITED
+    idle --> idle: reducedMotion aktif langsung ke reveal
+```
+
+---
+
+## 6. Logika Pencarian Google Maps
 
 Agar semua jenis tempat—baik brand bercabang (`JCO`), tempat unik (`Summaba`), maupun destinasi wisata (`Farmhouse Susu Lembang`)—selalu terbuka dengan benar:
 
@@ -112,7 +225,7 @@ Agar semua jenis tempat—baik brand bercabang (`JCO`), tempat unik (`Summaba`),
 
 ---
 
-## 6. Model Data & Penyimpanan
+## 7. Model Data & Penyimpanan
 
 Seluruh state persisten disimpan di `localStorage`:
 
@@ -126,7 +239,7 @@ Seluruh state persisten disimpan di `localStorage`:
 
 ---
 
-## 7. Panduan Aksesibilitas & Performa
+## 8. Panduan Aksesibilitas & Performa
 
 - Semua modal memakai `role="dialog"`, `aria-modal="true"`, label deskriptif, dan bisa ditutup via tombol `Escape`.
 - Simulasi fisika `Matter.js` memutakhirkan posisi kapsul langsung pada DOM node melalui `ref` + `translate3d`/`rotate`, sehingga React tidak melakukan re-render 60 kali per detik.
@@ -135,7 +248,7 @@ Seluruh state persisten disimpan di `localStorage`:
 
 ---
 
-## 8. Risiko yang Diketahui & Rencana Lanjutan
+## 9. Risiko yang Diketahui & Rencana Lanjutan
 
 - **Risiko eksternal**: auto-detect online dan reverse geocoding memakai endpoint publik OpenStreetMap Nominatim yang memiliki batas laju (*rate limit*) dan butuh koneksi internet. Jika gagal, aplikasi otomatis mundur ke data lokal tanpa error yang merusak alur.
 - **Risiko lokal**: penyimpanan `localStorage` terikat pada satu browser/perangkat (ditangani via ekspor/impor JSON).
